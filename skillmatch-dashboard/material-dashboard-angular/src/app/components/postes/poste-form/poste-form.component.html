@@ -1,0 +1,58 @@
+<mat-card class="mat-elevation-z4">
+  <mat-card-title>
+    {{ isEditMode ? 'Modifier' : 'Ajouter' }} un Poste
+  </mat-card-title>
+
+  <form [formGroup]="posteForm" (ngSubmit)="onSubmit()">
+
+    <!-- Titre -->
+    <mat-form-field appearance="fill" class="w-100">
+      <mat-label for="titre">Titre</mat-label>
+      <input
+        id="titre"
+        matInput
+        formControlName="titre"
+        placeholder="Saisir le titre du poste"
+        required
+        aria-label="Titre du poste"
+      />
+      <mat-error *ngIf="posteForm.get('titre')?.invalid && posteForm.get('titre')?.touched">
+        Le titre est obligatoire
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Description -->
+    <mat-form-field appearance="fill" class="w-100">
+      <mat-label for="description">Description</mat-label>
+      <textarea
+        id="description"
+        matInput
+        formControlName="description"
+        rows="3"
+        placeholder="Saisir la description du poste"
+        aria-label="Description du poste"
+      ></textarea>
+    </mat-form-field>
+
+    <!-- Exigences -->
+    <mat-form-field appearance="fill" class="w-100">
+      <mat-label for="exigences">Exigences</mat-label>
+      <textarea
+        id="exigences"
+        matInput
+        formControlName="exigences"
+        rows="3"
+        placeholder="Lister les exigences"
+        aria-label="Exigences du poste"
+      ></textarea>
+    </mat-form-field>
+
+    <!-- Bouton -->
+    <div style="text-align: right; margin-top: 16px;">
+      <button mat-raised-button color="primary" type="submit" [disabled]="posteForm.invalid">
+        💾 {{ isEditMode ? 'Modifier' : 'Ajouter' }}
+      </button>
+    </div>
+
+  </form>
+</mat-card>

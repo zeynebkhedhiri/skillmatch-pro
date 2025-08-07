@@ -1,0 +1,208 @@
+// Core Bootstrap imports (must come first)
+@import "~bootstrap/scss/functions";
+@import "~bootstrap/scss/variables";
+@import "~bootstrap/scss/mixins";
+
+// Local mixins imports (relative paths)
+@import "mixins/hover";
+@import "mixins/shadow";
+
+// Default button variables (override these in your _variables.scss)
+$bmd-btn-bg: #fff !default;
+$bmd-btn-focus-bg: #eee !default;
+$bmd-btn-active-bg: #ddd !default;
+$bmd-btn-border: transparent !default;
+$bmd-btn-color: #333 !default;
+$bmd-inverse-btn-focus-bg: rgba(255, 255, 255, 0.2) !default;
+$bmd-inverse-btn-active-bg: rgba(255, 255, 255, 0.3) !default;
+
+// Button variant mixin (with improved hover states)
+@mixin bmd-button-variant(
+  $color,
+  $background,
+  $focus-background,
+  $active-background,
+  $border,
+  $focus-border,
+  $active-border
+) {
+  color: $color;
+  background-color: $background;
+  border-color: $border;
+
+  @include hover {
+    color: $color;
+    background-color: $focus-background;
+    border-color: $focus-border;
+  }
+
+  &:focus,
+  &.focus {
+    color: $color;
+    background-color: $focus-background;
+    border-color: $focus-border;
+  }
+
+  &:active,
+  &.active,
+  .open > &.dropdown-toggle,
+  .show > &.dropdown-toggle {
+    color: $color;
+    background-color: $active-background;
+    border-color: $active-border;
+    
+    @if mixin-exists(shadow-2dp-color) {
+      @include shadow-2dp-color($background);
+    }
+
+    &:hover,
+    &:focus,
+    &.focus {
+      color: $color;
+      background-color: darken($active-background, 5%);
+      border-color: darken($active-border, 7%);
+    }
+  }
+
+  &.disabled,
+  &:disabled {
+    opacity: 0.65;
+    
+    &:focus,
+    &.focus {
+      background-color: $background;
+      border-color: $border;
+    }
+    
+    @include hover {
+      background-color: $background;
+      border-color: $border;
+    }
+  }
+}
+
+// Flat button variant (with inverse support)
+@mixin bmd-flat-button-variant(
+  $color,
+  $border: $bmd-btn-border,
+  $focus-border: $bmd-btn-focus-bg,
+  $active-border: $bmd-btn-active-bg
+) {
+  @include bmd-button-variant(
+    $color,
+    transparent,
+    $bmd-btn-focus-bg,
+    $bmd-btn-active-bg,
+    $border,
+    $focus-border,
+    $active-border
+  );
+
+  .bg-inverse & {
+    @include bmd-button-variant(
+      $color,
+      transparent,
+      $bmd-inverse-btn-focus-bg,
+      $bmd-inverse-btn-active-bg,
+      $border,
+      $bmd-inverse-btn-focus-bg,
+      $bmd-inverse-btn-active-bg
+    );
+  }
+}
+
+// Raised button variant (with proper shadows)
+@mixin bmd-raised-button-variant($color, $background, $border) {
+  $focus-background: darken($background, 7.5%);
+  $active-background: darken($background, 10%);
+  $focus-border: darken($border, 10%);
+  $active-border: darken($border, 12.5%);
+
+  @include bmd-button-variant(
+    $color,
+    $background,
+    $focus-background,
+    $active-background,
+    $border,
+    $focus-border,
+    $active-border
+  );
+
+  @include shadow-2dp();
+
+  &:hover,
+  &:focus,
+  &:active {
+    @include button-shadow-color($background);
+  }
+
+  &.disabled,
+  &:disabled {
+    box-shadow: none;
+    opacity: 0.65;
+  }
+}
+
+// Social buttons mixin
+@mixin bmd-social-buttons() {
+  $socials: (
+    facebook: $social-facebook,
+    twitter: $social-twitter,
+    pinterest: $social-pinterest,
+    google: $social-google,
+    linkedin: $social-linkedin,
+    dribbble: $social-dribbble,
+    github: $social-github,
+    youtube: $social-youtube,
+    instagram: $social-instagram,
+    reddit: $social-reddit,
+    tumblr: $social-tumblr,
+    behance: $social-behance
+  );
+
+  @each $name, $color in $socials {
+    &.btn-#{$name} {
+      @include bmd-raised-button-variant($white, $color, $color);
+    }
+  }
+}
+
+// Button styles mixin (for colored buttons)
+@mixin btn-styles($btn-color) {
+  @include shadow-2dp-color($btn-color);
+
+  &,
+  &:hover,
+  &:focus,
+  &:active,
+  &.active {
+    background-color: $btn-color;
+    color: color-yiq($btn-color);
+  }
+
+  &:hover,
+  &:focus,
+  &:active {
+    @include button-shadow-color($btn-color);
+    background-color: darken($btn-color, 5%);
+  }
+
+  &.disabled,
+  &:disabled {
+    background-color: $btn-color;
+    box-shadow: none;
+    opacity: 0.65;
+  }
+
+  &.btn-link {
+    background-color: transparent;
+    color: $btn-color;
+    box-shadow: none;
+
+    &:hover,
+    &:focus {
+      background-color: transparent;
+      color: darken($btn-color, 10%);
+    }
+  }
+}

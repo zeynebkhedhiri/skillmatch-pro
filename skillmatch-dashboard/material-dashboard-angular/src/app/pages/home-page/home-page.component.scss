@@ -1,0 +1,65 @@
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+
+  .hero-text {
+    max-width: 40%;
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+  }
+
+  .hero-carousel {
+    max-width: 50%;
+    border-radius: 1rem;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+  }
+}
+
+.staff-section {
+  padding: 2rem;
+  background: #f9f9f9;
+
+  h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .staff-cards {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    .staff-card {
+      width: 220px;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      }
+
+      img {
+        height: 200px;
+        object-fit: cover;
+      }
+    }
+  }
+}

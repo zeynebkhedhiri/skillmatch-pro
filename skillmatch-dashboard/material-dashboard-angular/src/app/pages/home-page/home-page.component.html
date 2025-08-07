@@ -1,0 +1,28 @@
+<div class="hero-section">
+  <div class="hero-text">
+    <h1>Welcome to ArabSoft</h1>
+    <p>Innovative software solutions tailored for your business success.</p>
+    <button mat-raised-button color="primary" routerLink="/login">Login</button>
+  </div>
+  
+  <swiper>
+  
+  <ng-template swiperSlide>
+  <img src="assets/img/office1.jpg" alt="Office 1" />
+</ng-template>
+
+  </swiper>
+</div>
+
+<section class="staff-section">
+  <h2>Meet Our Staff</h2>
+  <div class="staff-cards">
+    <mat-card *ngFor="let member of staffMembers" class="staff-card">
+      <img mat-card-image [src]="member.photo" alt="{{member.name}}" />
+      <mat-card-content>
+        <h3>{{member.name}}</h3>
+        <p>{{member.role}}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</section>
